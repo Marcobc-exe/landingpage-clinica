@@ -1,0 +1,155 @@
+:host {
+  display: block;
+}
+
+.field {
+  margin: 2rem 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+legend,
+.field > label {
+  display: block;
+  padding: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.hint {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+.error {
+  margin: 0.25rem 0 0;
+  color: var(--error);
+  font-weight: 700;
+}
+
+.error:empty {
+  display: none;
+}
+
+.options {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+.option {
+  position: relative;
+  display: flex;
+}
+
+/* El radio nativo cubre todo el botón, invisible: así funcionan el toque y el teclado. */
+.option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.option span {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.5rem 0.8rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.option span::before {
+  content: '';
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.3rem;
+  height: 1.3rem;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  line-height: 1;
+}
+
+.option:hover span {
+  border-color: var(--primary);
+}
+
+.option input:checked + span {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+}
+
+.option input:checked + span::before {
+  content: '✓';
+  border-color: #fff;
+  background: #fff;
+  color: var(--primary);
+}
+
+.option input:focus-visible + span {
+  outline: 4px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.field > input {
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.8rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.has-error > input,
+.has-error .option span {
+  border-color: var(--error);
+}
+
+.button-wide {
+  width: 100%;
+  margin-top: 2.5rem;
+}
+
+.notice {
+  padding: 0.8rem 1rem;
+  border-left: 6px solid var(--notice);
+  background: #fff6df;
+}
+
+.summary {
+  margin: 1.5rem 0;
+}
+
+.summary div {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+dt {
+  color: var(--text-soft);
+}
+
+dd {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+@media (min-width: 40rem) {
+  .options {
+    grid-template-columns: 1fr 1fr;
+  }
+}

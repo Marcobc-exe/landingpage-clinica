@@ -1,0 +1,101 @@
+/* Cabecera baja (64 px) que acompaña al usuario al bajar y al subir. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--header-height);
+}
+
+.clinic-name {
+  color: var(--primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.call {
+  display: flex;
+  align-items: center;
+  flex: none;
+  min-height: 2.4rem;
+  padding: 0 1rem;
+  border: 2px solid var(--primary);
+  border-radius: var(--radius);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.call-number {
+  display: none;
+}
+
+.welcome {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.booking {
+  background: var(--tint);
+}
+
+.narrow {
+  max-width: 40rem;
+}
+
+.photos {
+  display: grid;
+  gap: 1.5rem;
+}
+
+figure {
+  margin: 0;
+}
+
+figcaption {
+  margin-top: 0.5rem;
+  font-weight: 700;
+}
+
+.small {
+  margin: 1rem auto;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
+.visit {
+  border-top: 1px solid var(--line);
+}
+
+footer {
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 40rem) {
+  .clinic-name {
+    font-size: 1.1rem;
+  }
+
+  .call-number {
+    display: inline;
+  }
+
+  .photos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 45rem) {
+  .welcome {
+    grid-template-columns: 1fr 1fr;
+  }
+}

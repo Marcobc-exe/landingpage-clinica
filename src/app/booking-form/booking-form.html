@@ -1,0 +1,91 @@
+@if (summary(); as lines) {
+  <h2 #title tabindex="-1">Su cita quedó así</h2>
+
+  <p class="notice">
+    <strong>Página de demostración:</strong> esta cita no se ha enviado a ninguna clínica.
+  </p>
+
+  <dl class="summary">
+    @for (line of lines; track line.label) {
+      <div>
+        <dt>{{ line.label }}</dt>
+        <dd>{{ line.value }}</dd>
+      </div>
+    }
+  </dl>
+
+  <button type="button" class="button button-secondary" (click)="edit()">Cambiar algo</button>
+} @else {
+  <h2 #title tabindex="-1">Pida su cita</h2>
+  <p>
+    Responda estas 7 preguntas. Si prefiere, llámenos al
+    <a [href]="clinic.phoneLink">{{ clinic.phoneLabel }}</a>.
+  </p>
+
+  <form [formRoot]="bookingForm">
+    @for (choice of choices; track choice.id) {
+      <fieldset class="field" [class.has-error]="errorOf(choice.field)">
+        <legend>{{ choice.question }}</legend>
+        <p class="error" [id]="choice.id + '-error'">{{ errorOf(choice.field) }}</p>
+
+        <div class="options">
+          @for (option of choice.options; track option.value) {
+            <label class="option">
+              <input
+                type="radio"
+                [formField]="choice.field"
+                [value]="option.value"
+                [attr.aria-describedby]="choice.id + '-error'"
+              />
+              <span>{{ option.label }}</span>
+            </label>
+          }
+        </div>
+      </fieldset>
+    }
+
+    <div class="field" [class.has-error]="errorOf(bookingForm.fullName)">
+      <label for="fullName">5. Nombre completo</label>
+      <p class="error" id="fullName-error">{{ errorOf(bookingForm.fullName) }}</p>
+      <input
+        id="fullName"
+        type="text"
+        autocomplete="name"
+        aria-describedby="fullName-error"
+        [formField]="bookingForm.fullName"
+      />
+    </div>
+
+    <div class="field" [class.has-error]="errorOf(bookingForm.rut)">
+      <label for="rut">6. RUT</label>
+      <p class="hint" id="rut-hint">Por ejemplo: 12.345.678-5</p>
+      <p class="error" id="rut-error">{{ errorOf(bookingForm.rut) }}</p>
+      <input
+        id="rut"
+        type="text"
+        autocomplete="off"
+        aria-describedby="rut-hint rut-error"
+        [formField]="bookingForm.rut"
+        (blur)="tidyRut()"
+      />
+    </div>
+
+    <div class="field" [class.has-error]="errorOf(bookingForm.phone)">
+      <label for="phone">7. Número de teléfono</label>
+      <p class="hint" id="phone-hint">Por ejemplo: 9 1234 5678</p>
+      <p class="error" id="phone-error">{{ errorOf(bookingForm.phone) }}</p>
+      <input
+        id="phone"
+        type="tel"
+        autocomplete="tel"
+        aria-describedby="phone-hint phone-error"
+        [formField]="bookingForm.phone"
+      />
+    </div>
+
+    <!-- El mousedown evita que un error aparezca justo al pulsar y mueva el botón de sitio. -->
+    <button type="submit" class="button button-wide" (mousedown)="$event.preventDefault()">
+      Pedir mi cita
+    </button>
+  </form>
+}

@@ -1,0 +1,119 @@
+/* Atkinson Hyperlegible: letra pensada para personas con baja visión. */
+@import '@fontsource/atkinson-hyperlegible/latin-400.css';
+@import '@fontsource/atkinson-hyperlegible/latin-700.css';
+
+:root {
+  --primary: #0b6666;
+  --primary-dark: #084c4c;
+  --tint: #edf7f6;
+  --text: #17302f;
+  --text-soft: #48605f;
+  --border: #6b8583;
+  --line: #d3e2e0;
+  --error: #a61b12;
+  --notice: #b87900;
+  --focus: #e08a00;
+  --radius: 0.5rem;
+  --header-height: 3.2rem;
+
+  /* 125 % = 20 px. En porcentaje para respetar a quien agranda la letra en su navegador. */
+  font-size: 125%;
+
+  /* La cabecera fija no tapa el lugar al que se salta. */
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: #fff;
+  font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+h1,
+h2 {
+  margin: 0 0 0.75rem;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+}
+
+h2 {
+  font-size: 1.6rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--primary);
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+section {
+  padding-block: 2.5rem;
+}
+
+.container {
+  width: 100%;
+  max-width: 56rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+:focus-visible {
+  outline: 4px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Los títulos reciben el foco solo para guiar al lector de pantalla. */
+h2:focus {
+  outline: none;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.2rem;
+  padding: 0.6rem 1.6rem;
+  border: 2px solid var(--primary);
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: #fff;
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--primary-dark);
+}
+
+.button-secondary {
+  background: #fff;
+  color: var(--primary);
+}
+
+.button-secondary:hover {
+  background: var(--tint);
+}

@@ -1,0 +1,57 @@
+<header class="site-header">
+  <div class="container header-content">
+    <span class="clinic-name">{{ clinic.name }}</span>
+    <a class="call" [href]="clinic.phoneLink">
+      Llamar<span class="call-number">&nbsp;al {{ clinic.phoneLabel }}</span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="container welcome">
+    <div>
+      <h1>Pida su cita con el dentista</h1>
+      <p>Elija el día y la hora que más le acomoden. Es fácil y toma pocos minutos.</p>
+      <a class="button" href="#cita">Pedir una cita</a>
+    </div>
+    <img
+      ngSrc="images/portada.jpg"
+      width="1200"
+      height="900"
+      priority
+      alt="Un dentista conversa con una paciente sentada en el sillón dental"
+    />
+  </section>
+
+  <section id="cita" class="booking">
+    <div class="container narrow">
+      <app-booking-form />
+    </div>
+  </section>
+
+  <section class="container">
+    <h2>Nuestras instalaciones</h2>
+    <div class="photos">
+      @for (photo of photos; track photo.src) {
+        <figure>
+          <img [ngSrc]="photo.src" width="1000" height="750" [alt]="photo.alt" />
+          <figcaption>{{ photo.title }}</figcaption>
+        </figure>
+      }
+    </div>
+    <p class="small">Fotos de referencia.</p>
+  </section>
+
+  <section class="container visit">
+    <h2>Dónde estamos</h2>
+    <p><strong>Dirección:</strong> {{ clinic.address }}</p>
+    <p><strong>Horario:</strong> {{ clinic.schedule }}</p>
+    <p>
+      <strong>Teléfono:</strong>&ngsp;<a [href]="clinic.phoneLink">{{ clinic.phoneLabel }}</a>
+    </p>
+  </section>
+</main>
+
+<footer>
+  <p class="container small">{{ clinic.name }}. Página de demostración con datos ficticios.</p>
+</footer>

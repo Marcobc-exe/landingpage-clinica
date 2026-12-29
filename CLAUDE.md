@@ -12,6 +12,11 @@ Página única en Angular 22 y TypeScript para pedir una cita dental. Sin backen
 - Compilar: `npm run build`
 - Pruebas: `npm test -- --watch=false`
 
+## Publicación
+- Web: https://dental-landing-khaki.vercel.app (proyecto `dental-landing` en Vercel).
+- Código: https://github.com/Marcobc-exe/landingpage-clinica. Es público: no subas claves ni datos personales.
+- Cada `git push` a `main` publica la web automáticamente. Antes de subir, compila y pasa las pruebas.
+
 ## Público: personas que no usan tecnología
 - Una sola página y un solo objetivo: pedir la cita.
 - Texto base de 20 px, botones del formulario de 56 px de alto o más, contraste mínimo 4.5:1.
